@@ -23,9 +23,20 @@ impl Plugin for Unanswered {
                 "Your questions in chats that nobody answered.",
             )
             .into(),
+            publisher: Some(publisher().into()),
             ..Manifest::default()
         }
     }
+}
+
+/// The publisher's key, the second line of `minisign.pub`: Mostik installs the module only with its
+/// signature by this key, `mostik_plugin_unanswered.wasm.minisig`, which CI makes for every release.
+fn publisher() -> &'static str {
+    include_str!("../minisign.pub")
+        .lines()
+        .nth(1)
+        .unwrap_or_default()
+        .trim()
 }
 
 export_plugin!(Unanswered);
@@ -44,7 +55,9 @@ mod tests {
             ("Кто мне не ответил", "Who hasn't answered me")
         );
         assert_ne!(ru.description, en.description);
+        // validate() takes the publisher only as a minisign key.
         for m in [&ru, &en] {
+            assert!(m.publisher.is_some(), "{}", m.name);
             assert_eq!(m.validate(), Ok(()), "{}", m.name);
         }
         // Mostik refuses a plugin that is another one in another language.
