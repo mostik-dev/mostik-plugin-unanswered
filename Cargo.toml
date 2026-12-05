@@ -1,6 +1,6 @@
 [package]
 name = "mostik-plugin-unanswered"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -12,6 +12,12 @@ crate-type = ["cdylib"]
 
 [dependencies]
 mostik-plugin-api = { git = "https://github.com/mostik-dev/Mostik", branch = "plugins", features = ["guest"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[features]
+# A build of one's own with no publisher: Mostik installs it with no signature.
+unsigned = []
 
 [profile.release]
 opt-level = "s"
@@ -22,3 +28,7 @@ strip = true
 
 # Its own workspace: a worktree in .worktrees/ is not taken for a part of the checkout around it.
 [workspace]
+
+# API 6 (its own chat, wake-ups, buttons, choices) is in Mostik's checkout beside this repository until it is pushed.
+[patch."https://github.com/mostik-dev/Mostik"]
+mostik-plugin-api = { path = "../mostik/crates/mostik-plugin-api" }

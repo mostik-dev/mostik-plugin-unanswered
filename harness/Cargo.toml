@@ -1,0 +1,17 @@
+[package]
+name = "unanswered-harness"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Runs the built module in Mostik's sandbox against a made-up app side: buttons, menu items, limits"
+
+# Mostik's checkout beside this repository.
+[dependencies]
+mostik-core = { path = "../../mostik/crates/mostik-core" }
+mostik-plugin-api = { path = "../../mostik/crates/mostik-plugin-api" }
+mostik-plugin-host = { path = "../../mostik/crates/mostik-plugin-host" }
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]

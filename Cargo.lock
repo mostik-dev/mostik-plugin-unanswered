@@ -17,7 +17,6 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "mostik-plugin-api"
 version = "0.8.1"
-source = "git+https://github.com/mostik-dev/Mostik?branch=plugins#a3119b449b26c3923493b85ff878cd79ae33c4d8"
 dependencies = [
  "serde",
  "serde_json",
@@ -26,9 +25,11 @@ dependencies = [
 
 [[package]]
 name = "mostik-plugin-unanswered"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "mostik-plugin-api",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
