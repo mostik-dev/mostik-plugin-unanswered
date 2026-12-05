@@ -41,20 +41,14 @@ pub fn hello(host: &mut impl Host) -> Result<Vec<Effect>, String> {
 
 fn welcome() -> &'static str {
     either(
-        "Здесь ваши вопросы в чатах, на которые ещё не ответили. Список ниже обновляется сам, пока Мостик \
-         открыт: нажимать ничего не нужно.\n\
-         • «не жду» убирает вопрос из списка.\n\
-         • Если ответа нет больше 4 часов, я напомню (с 9 до 19). Срок можно увеличить в настройках.\n\
-         • «Жду ответа» в меню любого сообщения: следить и за ним, даже без вопроса.\n\
-         За сколько дней искать вопросы и что ещё можно выключить, в настройках плагина. Без ИИ, в Телемост я \
-         ничего не отправляю.",
-        "Here are your questions in chats that nobody answered yet. The list below keeps itself up to date while \
-         Mostik is open: there is nothing to press.\n\
-         • «stop waiting» takes a question off the list.\n\
-         • If no answer comes in 4 hours, I remind you (from 9 to 19). A longer wait is in the settings.\n\
-         • «Wait for an answer» in any message's menu: follow that one too, even with no question.\n\
-         How many days back to look and what else to turn off is in the plugin's settings. No AI, and I send \
-         nothing to Telemost.",
+        "Здесь ваши вопросы без ответа. Список обновляется сам.\n\
+         • «не жду» убирает вопрос.\n\
+         • «Жду ответа» в меню сообщения добавляет его.\n\
+         • Напоминаю с 9 до 19, срок в настройках.",
+        "Here are your questions with no answer. The list updates itself.\n\
+         • «stop waiting» takes a question off.\n\
+         • «Wait for an answer» in a message's menu adds it.\n\
+         • I remind you from 9 to 19; the wait is in the settings.",
     )
 }
 

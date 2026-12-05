@@ -19,10 +19,8 @@ pub fn manifest() -> Manifest {
         name: name().into(),
         version: env!("CARGO_PKG_VERSION").into(),
         description: either(
-            "Ваши вопросы в чатах, на которые никто не ответил: список в чате плагина и напоминания днём. Без ИИ, в \
-             Телемост ничего не отправляет.",
-            "Your questions in chats that nobody answered: a list in the plugin's chat and reminders in the daytime. \
-             No AI, sends nothing to Telemost.",
+            "Ваши вопросы в чатах, на которые никто не ответил. Без ИИ, в Телемост ничего не отправляется.",
+            "Your questions in chats that nobody answered. No AI, nothing is sent to Telemost.",
         )
         .into(),
         permissions: vec![
@@ -45,62 +43,57 @@ pub fn manifest() -> Manifest {
                 when: Some(MENU.into()),
             },
         ],
-        choices: vec![ChoiceDecl {
-            id: PERIOD.into(),
-            title: either("Период", "Period").into(),
-            description: either(
-                "За сколько дней искать ваши вопросы без ответа: в списке и в напоминаниях.",
-                "How many days back to look for your questions without an answer: in the list and reminders.",
-            )
-            .into(),
-            values: PERIODS
-                .map(|d| ValueDecl {
-                    id: period_id(d),
-                    title: days(d),
-                })
+        choices: vec![
+            ChoiceDecl {
+                id: PERIOD.into(),
+                title: either("Период", "Period").into(),
+                description: either(
+                    "За сколько дней искать вопросы",
+                    "How many days back to look for questions",
+                )
                 .into(),
-            default: Some(period_id(DAYS)),
-        },
-        ChoiceDecl {
-            id: DELAY.into(),
-            title: either("Напоминать через", "Remind after").into(),
-            description: either(
-                "Сколько вопрос ждёт ответа до первого напоминания, потом напоминания раз в день. Только о вопросах \
-                 за период.",
-                "How long a question waits for an answer before the first reminder, then reminders once a day. Only \
-                 of the questions of the period.",
-            )
-            .into(),
-            values: DELAYS
-                .map(|h| ValueDecl {
-                    id: delay_id(h),
-                    title: delay(h),
-                })
+                values: PERIODS
+                    .map(|d| ValueDecl {
+                        id: period_id(d),
+                        title: days(d),
+                    })
+                    .into(),
+                default: Some(period_id(DAYS)),
+            },
+            ChoiceDecl {
+                id: DELAY.into(),
+                title: either("Напоминать через", "Remind after").into(),
+                description: either(
+                    "Через сколько напомнить в первый раз, потом раз в день",
+                    "How long until the first reminder, then once a day",
+                )
                 .into(),
-            default: Some(delay_id(DELAYS[0])),
-        }],
+                values: DELAYS
+                    .map(|h| ValueDecl {
+                        id: delay_id(h),
+                        title: delay(h),
+                    })
+                    .into(),
+                default: Some(delay_id(DELAYS[0])),
+            },
+        ],
         settings: vec![
             SettingDecl {
                 id: REMIND.into(),
                 title: either("Напоминания", "Reminders").into(),
-                description: either(
-                    "С 9 до 19 писать в чате плагина, с уведомлением, о вопросах, которые ждут ответа дольше, чем \
-                     выбрано в «Напоминать через» (потом раз в день). Список обновляется и без напоминаний.",
-                    "From 9 to 19 write in the plugin's chat, with a notification, of the questions waiting for an \
-                     answer longer than picked in «Remind after» (then once a day). The list keeps itself up to date \
-                     without them too.",
-                )
-                .into(),
+                description: either("Отправлять уведомления с 9 до 19", "Send notifications from 9 to 19").into(),
                 default: true,
             },
             SettingDecl {
                 id: MENU.into(),
-                title: either("Пункты в меню сообщений", "Items in the message menu").into(),
+                title: either(
+                    "Пункты в контекстном меню сообщений",
+                    "Items in the message context menu",
+                )
+                .into(),
                 description: either(
-                    "«Жду ответа» и «Больше не жду» в меню каждого сообщения. Без них вопросы снимает кнопка «не жду» \
-                     в чате плагина.",
-                    "«Wait for an answer» and «Stop waiting» in every message's menu. Without them the «stop waiting» \
-                     button in the plugin's chat lets a question go.",
+                    "Показывать «Жду ответа» и «Больше не жду»",
+                    "Show «Wait for an answer» and «Stop waiting»",
                 )
                 .into(),
                 default: true,
@@ -109,8 +102,8 @@ pub fn manifest() -> Manifest {
                 id: REQUESTS.into(),
                 title: either("Учитывать просьбы", "Count requests").into(),
                 description: either(
-                    "«Посмотри», «пришли», «can you» в личных чатах и с упоминанием, а не только вопросы.",
-                    "«Have a look», «send», «can you» in direct chats and with a mention, not only questions.",
+                    "Считать вопросами «посмотри», «пришли» в личных чатах и с упоминанием",
+                    "Count «have a look», «send» as questions in direct chats and with a mention",
                 )
                 .into(),
                 default: true,
@@ -119,8 +112,8 @@ pub fn manifest() -> Manifest {
                 id: REACTIONS.into(),
                 title: either("Реакция это ответ", "A reaction is an answer").into(),
                 description: either(
-                    "Вопрос с реакцией считается отвеченным. Иначе он в списке «Только реакции».",
-                    "A question with a reaction counts as answered. Otherwise it is under «Only reactions».",
+                    "Считать вопрос с реакцией отвеченным",
+                    "Count a question with a reaction as answered",
                 )
                 .into(),
                 default: false,
