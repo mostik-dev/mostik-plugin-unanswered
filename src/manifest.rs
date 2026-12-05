@@ -19,16 +19,10 @@ pub fn manifest() -> Manifest {
         name: name().into(),
         version: env!("CARGO_PKG_VERSION").into(),
         description: either(
-            "Ваши вопросы в чатах, на которые никто не ответил, списком в чате плагина в Мостике. Список \
-             обновляется сам, пока Мостик открыт, нажимать ничего не нужно. Без ИИ: вопрос узнаётся по «?» и \
-             словам, ответ по месту (тред, цитата, личный чат). Сообщение можно отметить или снять вручную. О \
-             вопросах, которые ждут дольше 4 часов (срок можно увеличить в настройках), плагин напоминает днём. В \
-             Телемост он ничего не отправляет.",
-            "Your questions in chats that nobody answered, listed in the plugin's chat in Mostik. The list keeps \
-             itself up to date while Mostik is open, with nothing to press. No AI: a question is told by «?» and \
-             words, an answer by its place (thread, quote, direct chat). A message may be marked or dismissed by \
-             hand. Of questions waiting over 4 hours (a longer wait may be picked in the settings) the plugin reminds \
-             you in the daytime. It sends nothing to Telemost.",
+            "Ваши вопросы в чатах, на которые никто не ответил: список в чате плагина и напоминания днём. Без ИИ, в \
+             Телемост ничего не отправляет.",
+            "Your questions in chats that nobody answered: a list in the plugin's chat and reminders in the daytime. \
+             No AI, sends nothing to Telemost.",
         )
         .into(),
         permissions: vec![
