@@ -1,6 +1,6 @@
 [package]
 name = "mostik-plugin-unanswered"
-version = "0.4.2"
+version = "0.4.3"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -29,6 +29,3 @@ strip = true
 # Its own workspace: a worktree in .worktrees/ is not taken for a part of the checkout around it.
 [workspace]
 
-# API 6 (its own chat, wake-ups, buttons, choices) is in Mostik's checkout beside this repository until it is pushed.
-[patch."https://github.com/mostik-dev/Mostik"]
-mostik-plugin-api = { path = "../mostik/crates/mostik-plugin-api" }
